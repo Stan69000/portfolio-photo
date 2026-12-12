@@ -1,3 +1,6 @@
+# Pas de liste des fichiers sur les dossiers sans page d'accueil (/jeux/, /images/…).
+Options -Indexes
+
 # Une seule adresse canonique : https://stan-bouchet.eu, en une redirection.
 # http:// et www. répondaient en 200 et dupliquaient le site
 # (Search Console : « Autre page avec balise canonique correcte »).
