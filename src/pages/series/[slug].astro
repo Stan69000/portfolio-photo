@@ -6,6 +6,7 @@ import Anecdote from '../../components/Anecdote.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
 import { narrativeChapters } from '../../lib/discovery.js';
 import { resolveSeriesCover } from '../../lib/series-cover.js';
+import { LICENSE_URL, WEBSITE_ID, personRef } from '../../lib/identity.js';
 
 export async function getStaticPaths() {
   const seriesEntries = await getCollection('series', ({ data }) => data.published);
@@ -59,11 +60,25 @@ const pageImage = hero?.url || resolveSeriesCover(series.data.cover_url, photos)
 
 const collectionJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
+  '@type': 'ImageGallery',
   name: series.data.name,
   description: series.data.description,
   url: pageUrl,
-  ...(pageImage ? { image: pageImage } : {})
+  inLanguage: 'fr-FR',
+  isPartOf: { '@id': WEBSITE_ID },
+  author: personRef,
+  license: LICENSE_URL,
+  ...(pageImage ? { image: pageImage } : {}),
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: photos.length,
+    itemListElement: photos.slice(0, 30).map((photo, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: new URL(`/photo/${photo.slug}/`, siteBase).toString(),
+      name: photo.title,
+    })),
+  },
 };
 
 const breadcrumbJsonLd = {

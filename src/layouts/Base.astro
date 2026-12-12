@@ -4,6 +4,7 @@ import '../styles/global.css';
 import BackToTop from '../components/BackToTop.astro';
 import InstallGallery from '../components/InstallGallery.astro';
 import AudienceBeacon from '../components/AudienceBeacon.astro';
+import { otherSites, personJsonLd, websiteJsonLd } from '../lib/identity.js';
 
 interface Props {
   title?: string;
@@ -46,7 +47,11 @@ const ogImage = rawImage
     ? rawImage
     : new URL(rawImage, baseSiteUrl).toString())
   : '';
-const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const isPrivate = pathname.startsWith('/prive');
+const jsonLdList = [
+  ...(isPrivate ? [] : [personJsonLd, websiteJsonLd(wordmark)]),
+  ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []),
+];
 ---
 
 <!doctype html>
@@ -145,6 +150,14 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     </main>
     <footer class="site-footer">
       <InstallGallery />
+      <nav class="other-sites" aria-labelledby="other-sites-title">
+        <h2 id="other-sites-title">Mes autres sites</h2>
+        <ul>
+          {otherSites.map((site) => (
+            <li><a href={site.url}>{site.name}</a> — {site.description}</li>
+          ))}
+        </ul>
+      </nav>
       <p>Site réalisé avec <span class="heart">❤️</span> par <a href="https://www.linkedin.com/in/stanislas-bouchet/" target="_blank" rel="noopener noreferrer">Stan BOUCHET</a></p>
       <p class="footer-license">
         © Stan Bouchet – Tous droits réservés.<br />
@@ -345,6 +358,41 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     font-size: 0.78rem;
     color: var(--muted);
     letter-spacing: 0.03em;
+  }
+
+  .other-sites {
+    margin: 0 auto 1.5rem;
+    max-width: 40rem;
+  }
+
+  .other-sites h2 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+  }
+
+  .other-sites ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .site-footer .other-sites a {
+    color: var(--text);
+    border-bottom-color: var(--line);
+  }
+
+  .site-footer .other-sites a:hover {
+    border-bottom-color: var(--text);
   }
 
   .footer-license {

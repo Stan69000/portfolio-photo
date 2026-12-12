@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Anecdote from '../../components/Anecdote.astro';
+import { COPYRIGHT_NOTICE, LICENSE_URL, personRef } from '../../lib/identity.js';
 
 export async function getStaticPaths() {
   const photos = (await getCollection('photos')).filter((p) => p.data.status === 'published');
@@ -117,8 +118,20 @@ const imageJsonLd = {
   '@type': 'ImageObject',
   name: photo.data.title,
   description: photo.data.description || photo.data.title,
+  ...(photo.data.description ? { caption: photo.data.description } : {}),
   contentUrl: pageImage,
+  ...(photo.data.url_thumb ? { thumbnailUrl: photo.data.url_thumb } : {}),
   url: photoUrl,
+  mainEntityOfPage: photoUrl,
+  ...(seriesUrl ? { isPartOf: { '@type': 'ImageGallery', name: seriesName, url: seriesUrl } } : {}),
+  creator: personRef,
+  author: personRef,
+  copyrightHolder: personRef,
+  creditText: 'Stan Bouchet',
+  copyrightNotice: COPYRIGHT_NOTICE,
+  license: LICENSE_URL,
+  acquireLicensePage: new URL('/a-propos/', siteBase).toString(),
+  ...(photo.data.date ? { dateCreated: photo.data.date.toISOString().slice(0, 10) } : {}),
   ...(effectiveDate ? { datePublished: effectiveDate.toISOString() } : {}),
   ...(photo.data.exif?.camera ? { model: photo.data.exif.camera } : {}),
   ...(effectiveTags.length > 0 ? { keywords: effectiveTags.join(', ') } : {})
