@@ -5,6 +5,9 @@
     "error_log",
     "*/error_log",
     ".well-known/acme-challenge/*",
-    ".well-known/pki-validation/*"
+    ".well-known/pki-validation/*",
+    "*/thumb/*.webp",
+    "*/web/*.webp",
+    "*/zoom/*.webp"
   ]
 }
