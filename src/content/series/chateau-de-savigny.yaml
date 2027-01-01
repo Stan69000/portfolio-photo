@@ -1,6 +1,16 @@
-slug: chateau-de-savigny
 description: ''
-cover_url: ''
+cover_url: https://admin.stan-bouchet.fr/api/public/kdrive?slug=chateau-de-savigny-2026-12-20-070&version=web
+slug: chateau-de-savigny
 name: Château de Savigny
 status: draft
 published: false
+map_input_type: address
+map_address: Rue Général Leclerc, 21420 Savigny-lès-Beaune
+map_label: Château de Savigny
+map_public_visibility: precise
+date: '2026-12-17'
+links:
+  - label: Site officiel
+    url: https://www.chateau-savigny.com/
+map_lat: 47.0618094
+map_lng: 4.8202531
