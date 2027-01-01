@@ -25,6 +25,7 @@ description: ''
 tags: []
 hash: f5d8acf99a0e9084f7bc704a2fe7b26fbe423f143fcc30f279107780f8e95acb
 exif:
-  camera: Canon Canon EOS 90D
+  camera: Canon EOS 90D
   lens: EF-S18-135mm f/3.5-5.6 IS USM
   settings: f/5.6 1/320s
+  iso: '400'

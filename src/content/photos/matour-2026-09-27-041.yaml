@@ -17,12 +17,13 @@ url_zoom: https://admin.stan-bouchet.fr/api/public/kdrive?slug=matour-2026-09-27
 date: '2026-09-27'
 description: ''
 tags:
-  - Paysage
+  - paysage
 hash: 9e9ec8941e9136693b8e991e6386521122def4ea120f983e29eb0c3a3969c5c2
 exif:
-  camera: Canon Canon EOS 90D
+  camera: Canon EOS 90D
   lens: EF-S18-135mm f/3.5-5.6 IS USM
   settings: f/7.1 1/500s
+  iso: '100'
 signature:
   text: © Stan Bouchet
   bold: true

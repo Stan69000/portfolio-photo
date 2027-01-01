@@ -27,6 +27,7 @@ tags:
   - lac
 hash: 5d8bff7366c3f53d3dd81b79dc0e12a21a8b5f56fb02fc70c41cc5ed177ffbb0
 exif:
-  camera: Canon Canon EOS 90D
+  camera: Canon EOS 90D
   lens: EF-S18-135mm f/3.5-5.6 IS USM
   settings: f/9 1/500s
+  iso: '160'

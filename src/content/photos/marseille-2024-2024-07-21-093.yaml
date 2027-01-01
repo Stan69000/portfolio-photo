@@ -21,9 +21,10 @@ tags:
   - paysage
 hash: f7941ec2fba7031995f79ddca25931ccf480a4c33d7fdf3484860bb18de74e4c
 exif:
-  camera: Canon Canon EOS 90D
+  camera: Canon EOS 90D
   lens: EF-S18-135mm f/3.5-5.6 IS USM
   settings: f/6.3 1/320s
+  iso: '100'
 signature:
   text: © Stan Bouchet
   bold: true
