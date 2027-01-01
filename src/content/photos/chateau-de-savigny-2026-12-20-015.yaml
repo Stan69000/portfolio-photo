@@ -1,0 +1,33 @@
+title: Château de Savigny — 015
+signature:
+  text: © Stan Bouchet
+  bold: true
+  size: 100
+  color: '#ff0000'
+  font: serif
+kdrive:
+  drive_id: '620855'
+  directory_id: '442854'
+  files:
+    thumb: '442911'
+    web: '442912'
+    zoom: '442913'
+    original: '442914'
+slug: chateau-de-savigny-2026-12-20-015
+series: chateau-de-savigny
+status: draft
+url: https://admin.stan-bouchet.fr/api/public/kdrive?slug=chateau-de-savigny-2026-12-20-015&version=web
+url_thumb: https://admin.stan-bouchet.fr/api/public/kdrive?slug=chateau-de-savigny-2026-12-20-015&version=thumb
+url_web: https://admin.stan-bouchet.fr/api/public/kdrive?slug=chateau-de-savigny-2026-12-20-015&version=web
+url_zoom: https://admin.stan-bouchet.fr/api/public/kdrive?slug=chateau-de-savigny-2026-12-20-015&version=zoom
+date: '2026-12-20'
+description: Visite du château de Savigny-lès-Beaune, en Bourgogne, et de ses collections.
+tags:
+  - château
+  - Bourgogne
+  - Savigny-lès-Beaune
+hash: cccf5d8747b84dde68d6b8781f5776efc023d01b0f9564cb36e2cefda18a2073
+exif:
+  camera: Canon Canon EOS 90D
+  lens: EF-S18-135mm f/3.5-5.6 IS USM
+  settings: f/4 1/100s
