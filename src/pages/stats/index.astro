@@ -31,6 +31,7 @@ const topRated = rated
 
 // Distribution par série — triée par nb photos
 const bySeries = [...new Set(photos.map((p) => p.series))]
+  .filter((slug) => seriesBySlug.has(slug))
   .map((slug) => {
     const items = photos.filter((p) => p.series === slug);
     return { slug, name: seriesBySlug.get(slug) ?? slug, count: items.length };

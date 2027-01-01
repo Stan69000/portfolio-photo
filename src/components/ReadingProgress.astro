@@ -1,14 +1,15 @@
 ---
-interface Props { selector: string; total: number; }
-const {selector, total} = Astro.props;
+interface Props { selector: string; total: number; avoid?: string; }
+const {selector, total, avoid} = Astro.props;
 ---
-{total > 0 && <aside class="reading-progress" data-reading-progress data-selector={selector} hidden aria-label="Progression dans les images">
+{total > 0 && <aside class="reading-progress" data-reading-progress data-selector={selector} data-avoid={avoid} hidden aria-label="Progression dans les images">
   <span data-progress-label>Image 0 sur {total}</span><span class="progress-percent" data-progress-percent>0 %</span>
   <progress max={total} value="0" aria-label="Images parcourues"></progress>
 </aside>}
 <script>
   document.querySelectorAll<HTMLElement>('[data-reading-progress]').forEach(root => {
     const steps = [...document.querySelectorAll<HTMLElement>(root.dataset.selector || '')];
+    const avoided = root.dataset.avoid ? [...document.querySelectorAll<HTMLElement>(root.dataset.avoid)] : [];
     const label = root.querySelector('[data-progress-label]');
     const percent = root.querySelector('[data-progress-percent]');
     const progress = root.querySelector('progress');
@@ -26,6 +27,11 @@ const {selector, total} = Astro.props;
       percent.textContent = `${Math.round(current / steps.length * 100)} %`;
       progress.max = steps.length;
       progress.value = current;
+      const box = root.getBoundingClientRect();
+      root.classList.toggle('is-away', avoided.some(element => {
+        const rect = element.getBoundingClientRect();
+        return rect.left < box.right && rect.right > box.left && rect.top < box.bottom && rect.bottom > box.top;
+      }));
     };
     const requestUpdate = () => {
       if (!scheduled) { scheduled = true; requestAnimationFrame(update); }
@@ -38,7 +44,8 @@ const {selector, total} = Astro.props;
   });
 </script>
 <style>
-.reading-progress { position: fixed; z-index: 90; bottom: max(1rem,env(safe-area-inset-bottom)); left: max(1rem,env(safe-area-inset-left)); display: grid; grid-template-columns: auto auto; gap: .5rem 1rem; padding: .8rem 1rem; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: .8rem; box-shadow: 0 6px 24px #0003; font-family: var(--font-mono); font-size: .72rem; pointer-events: none; }
+.reading-progress { position: fixed; z-index: 90; bottom: max(1rem,env(safe-area-inset-bottom)); left: max(1rem,env(safe-area-inset-left)); display: grid; grid-template-columns: auto auto; gap: .5rem 1rem; padding: .8rem 1rem; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: .8rem; box-shadow: 0 6px 24px #0003; font-family: var(--font-mono); font-size: .72rem; pointer-events: none; transition: opacity 180ms ease; }
+.reading-progress.is-away { opacity: 0; }
 .reading-progress[hidden] { display: none; }
 .progress-percent { color: var(--accent); text-align: right; }
 progress { grid-column: 1 / -1; appearance: none; border: 0; width: 100%; height: 3px; border-radius: 2px; overflow: hidden; background: var(--line); color: var(--accent); }
@@ -46,5 +53,6 @@ progress::-webkit-progress-bar { background: var(--line); }
 progress::-webkit-progress-value { background: var(--accent); }
 progress::-moz-progress-bar { background: var(--accent); }
 @media(max-width:400px) { .reading-progress { gap:.4rem .6rem; padding:.65rem .8rem; font-size:.65rem; } }
+@media(prefers-reduced-motion:reduce) { .reading-progress { transition: none; } }
 @media print { .reading-progress { display:none; } }
 </style>
